@@ -3,16 +3,18 @@ from .models import RoommateProfile
 
 
 class RoommateProfileSerializer(serializers.ModelSerializer):
-    student_name = serializers.CharField(
-        source='student.username',
-        read_only=True
-    )
+    student = serializers.SerializerMethodField()
+    match_score = serializers.IntegerField(read_only=True, required=False)
 
     class Meta:
         model = RoommateProfile
         fields = [
             'id',
-            'student_name',
+            'student',
+            'is_visible',
+            'campus',
+            'course',
+            'year_of_study',
             'budget_min',
             'budget_max',
             'sleep_time',
@@ -20,4 +22,13 @@ class RoommateProfileSerializer(serializers.ModelSerializer):
             'cleanliness',
             'is_smoker',
             'created_at',
+            'match_score',
         ]
+
+    def get_student(self, obj):
+        return {
+            "id": obj.student.id,
+            "first_name": obj.student.first_name,
+            "last_name": obj.student.last_name,
+            "username": obj.student.username
+        }

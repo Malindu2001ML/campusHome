@@ -16,6 +16,14 @@ api.interceptors.request.use(
     if (token) {
       config.headers.Authorization = `Bearer ${token}`;
     }
+    // Let the browser set Content-Type with boundary for FormData
+    if (config.data instanceof FormData) {
+      if (typeof config.headers.delete === 'function') {
+        config.headers.delete('Content-Type');
+      } else {
+        delete config.headers['Content-Type'];
+      }
+    }
     return config;
   },
   (error) => Promise.reject(error)
@@ -47,9 +55,7 @@ export const propertiesAPI = {
   detail: (id: number) => api.get(`/properties/${id}/`),
   create: (data: any) => api.post('/properties/create/', data),
   uploadImages: (id: number, data: FormData) =>
-    api.post(`/properties/${id}/images/`, data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
+    api.post(`/properties/${id}/images/`, data),
 };
 
 // Landlord APIs
@@ -58,9 +64,7 @@ export const landlordAPI = {
   createProfile: (data: any) => api.post('/landlord/profile/', data),
   getProperties: () => api.get('/landlord/properties/'),
   uploadDocument: (data: FormData) =>
-    api.post('/landlord/documents/', data, {
-      headers: { 'Content-Type': 'multipart/form-data' },
-    }),
+    api.post('/landlord/documents/', data),
   getDocuments: () => api.get('/landlord/documents/'),
 };
 
@@ -75,14 +79,22 @@ export const matchingAPI = {
 export const adminAPI = {
   getProperties: () => api.get('/admin-panel/properties/'),
   approveProperty: (id: number, action: string) =>
-    api.patch(`/admin-panel/properties/${id}/`, { action }),
+    api.patch(`/admin-panel/properties/${id}/action/`, { action }),
   getDocuments: () => api.get('/admin-panel/documents/'),
   approveDocument: (id: number, action: string) =>
-    api.patch(`/admin-panel/documents/${id}/`, { action }),
+    api.patch(`/admin-panel/documents/${id}/action/`, { action }),
   getUsers: () => api.get('/admin-panel/users/'),
   banUser: (id: number, action: string) =>
-    api.patch(`/admin-panel/users/${id}/`, { action }),
+    api.patch(`/admin-panel/users/${id}/action/`, { action }),
   getLogs: () => api.get('/admin-panel/logs/'),
+};
+
+// Messaging APIs
+export const messagingAPI = {
+  getConversations: () => api.get('/messaging/conversations/'),
+  createConversation: (landlordId: number) => api.post('/messaging/conversations/', { landlord_id: landlordId }),
+  getMessages: (id: number) => api.get(`/messaging/conversations/${id}/messages/`),
+  sendMessage: (id: number, content: string) => api.post(`/messaging/conversations/${id}/send/`, { content }),
 };
 
 export default api;

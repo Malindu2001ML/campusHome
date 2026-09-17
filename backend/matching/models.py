@@ -22,6 +22,10 @@ class RoommateProfile(models.Model):
         on_delete=models.CASCADE,
         related_name='roommate_profile'
     )
+    is_visible = models.BooleanField(default=False)
+    campus = models.CharField(max_length=100, default='KDU')
+    course = models.CharField(max_length=100, default='General')
+    year_of_study = models.IntegerField(default=1)
     budget_min = models.DecimalField(max_digits=10, decimal_places=2)
     budget_max = models.DecimalField(max_digits=10, decimal_places=2)
     sleep_time = models.CharField(max_length=10, choices=SLEEP_TIMES)

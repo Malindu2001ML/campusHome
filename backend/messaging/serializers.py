@@ -8,6 +8,7 @@ class MessageSerializer(serializers.ModelSerializer):
         source='sender.username',
         read_only=True
     )
+    is_me = serializers.SerializerMethodField()
 
     class Meta:
         model = Message
@@ -17,7 +18,14 @@ class MessageSerializer(serializers.ModelSerializer):
             'content',
             'created_at',
             'is_read',
+            'is_me',
         ]
+
+    def get_is_me(self, obj):
+        request = self.context.get('request')
+        if request and hasattr(request, 'user'):
+            return obj.sender == request.user
+        return False
 
 
 class ConversationSerializer(serializers.ModelSerializer):

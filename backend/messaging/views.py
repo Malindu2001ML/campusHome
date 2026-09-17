@@ -67,7 +67,7 @@ class MessageListView(APIView):
             # Mark messages as read
             messages.exclude(sender=request.user).update(is_read=True)
 
-            serializer = MessageSerializer(messages, many=True)
+            serializer = MessageSerializer(messages, many=True, context={'request': request})
             return Response(serializer.data)
         except Conversation.DoesNotExist:
             return Response(
@@ -96,7 +96,7 @@ class SendMessageView(APIView):
                 content=content
             )
 
-            serializer = MessageSerializer(message)
+            serializer = MessageSerializer(message, context={'request': request})
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         except Conversation.DoesNotExist:
             return Response(
