@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { FileCheck, FileText, Upload } from 'lucide-react'
 import { CampusShell, Container, GlassCard, PageIntro, UploadZone, secondaryButton } from '@/components/campus-shell'
 import { landlordAPI } from '@/lib/api'
+import { useRequireAuth } from '@/lib/auth'
 
 interface Document {
   id: number;
@@ -15,6 +16,7 @@ interface Document {
 type DocType = 'nic' | 'ownership' | 'utility'
 
 export default function Documents() {
+  useRequireAuth('landlord')
   const [docs, setDocs] = useState<Document[]>([])
   const [loading, setLoading] = useState(true)
   const [uploading, setUploading] = useState(false)
@@ -23,7 +25,8 @@ export default function Documents() {
   const fetchDocs = async () => {
     try {
       const res = await landlordAPI.getDocuments();
-      setDocs(res.data);
+      const raw = res.data
+        setDocs(Array.isArray(raw) ? raw : raw?.results ?? [])
     } catch (err) {
       console.error(err);
     } finally {

@@ -8,6 +8,7 @@ const api = axios.create({
   baseURL: API_BASE_URL,
   headers: {
     'Content-Type': 'application/json',
+    'ngrok-skip-browser-warning': 'true',
   },
 });
 
@@ -88,7 +89,7 @@ export const adminAPI = {
   getUsers: () => api.get('/admin-panel/users/'),
   banUser: (id: number, action: string) =>
     api.patch(`/admin-panel/users/${id}/action/`, { action }),
-  getLogs: () => api.get('/admin-panel/logs/'),
+  getLogs: () => api.get('/admin-panel/audit-logs/'),
 };
 
 // Messaging APIs

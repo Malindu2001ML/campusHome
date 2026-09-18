@@ -4,6 +4,7 @@ import { Check, Heart, SlidersHorizontal } from 'lucide-react'
 import { CampusShell, Container, GlassCard, PageIntro, secondaryButton } from '@/components/campus-shell'
 import { matchingAPI, messagingAPI } from '@/lib/api'
 import { useRouter } from 'next/navigation'
+import { useRequireAuth } from '@/lib/auth'
 
 export interface RoommateMatch {
   student: {
@@ -21,6 +22,7 @@ export interface RoommateMatch {
 }
 
 export default function Roommate() {
+  useRequireAuth('student')
   const router = useRouter();
   const [saved, setSaved] = useState<number[]>([])
   const [people, setPeople] = useState<RoommateMatch[]>([])

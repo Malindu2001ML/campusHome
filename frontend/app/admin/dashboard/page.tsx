@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import { Check, Flag, Home, ShieldCheck, Users, X } from 'lucide-react'
 import { CampusShell, Container, GlassCard, PageIntro, Stat, Tabs } from '@/components/campus-shell'
 import { adminAPI } from '@/lib/api'
+import { useRequireAuth } from '@/lib/auth'
 
 interface AdminProperty {
   id: number;
@@ -33,6 +34,7 @@ interface AdminDocument {
 }
 
 export default function Admin() {
+  useRequireAuth('admin')
   const [tab, setTab] = useState('Overview')
   const [properties, setProperties] = useState<AdminProperty[]>([])
   const [users, setUsers] = useState<AdminUser[]>([])
@@ -48,9 +50,12 @@ export default function Admin() {
           adminAPI.getUsers(),
           adminAPI.getDocuments(),
         ])
-        setProperties(propsRes.data)
-        setUsers(usersRes.data)
-        setDocuments(docsRes.data)
+        const propsRaw = propsRes.data
+          setProperties(Array.isArray(propsRaw) ? propsRaw : propsRaw?.results ?? [])
+        const usersRaw = usersRes.data
+        setUsers(Array.isArray(usersRaw) ? usersRaw : usersRaw?.results ?? [])
+        const docsRaw = docsRes.data
+        setDocuments(Array.isArray(docsRaw) ? docsRaw : docsRaw?.results ?? [])
       } catch (err) {
         console.error(err)
       } finally {

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Home, Plus, TrendingUp } from 'lucide-react'
 import { CampusShell, Container, GlassCard, PageIntro, Stat, buttonClass } from '@/components/campus-shell'
 import { propertiesAPI, landlordAPI } from '@/lib/api'
+import { useRequireAuth } from '@/lib/auth'
 
 interface Property {
   id: number;
@@ -16,6 +17,7 @@ interface Property {
 }
 
 export default function Dashboard() {
+  useRequireAuth('landlord')
   const [properties, setProperties] = useState<Property[]>([])
   const [loading, setLoading] = useState(true)
   const [uploadingId, setUploadingId] = useState<number | null>(null)
@@ -27,7 +29,8 @@ export default function Dashboard() {
     const fetchProps = async () => {
       try {
         const res = await landlordAPI.getProperties()
-        setProperties(res.data)
+        const raw = res.data
+          setProperties(Array.isArray(raw) ? raw : raw?.results ?? [])
       } catch (err) {
         console.error(err)
       } finally {

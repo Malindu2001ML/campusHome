@@ -30,12 +30,14 @@ export function SearchBar() { return <div className="flex items-center gap-3 rou
 export interface Property {
   id: string | number;
   title: string;
-  area: string;
-  price: string | number;
+  location: string;
+  rent_price: string | number;
   beds: number;
-  image?: string; // allow optional if API doesn't always have one
+  baths?: number;
+  distance_km?: number;
+  images?: { id: number; image: string; uploaded_at: string }[];
 }
-export function HomeCard({ home }: { home: Property }) { return <Link href={`/student/listings/${home.id}`} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900"><img src={home.image || 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'} alt={home.title} className="h-44 w-full object-cover transition duration-500 group-hover:scale-105"/><div className="p-5"><div className="flex items-start justify-between"><div><h3 className="font-semibold">{home.title}</h3><p className="mt-1 text-sm text-slate-500">{home.area} · 0.8 km from KDU</p></div><span className="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-bold text-emerald-700">Verified</span></div><div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800"><span className="text-sm text-slate-500">{home.beds} bedrooms · WiFi</span><strong>LKR {home.price}<small className="block text-right text-[10px] font-normal text-slate-400">/ month</small></strong></div></div></Link> }
+export function HomeCard({ home }: { home: Property }) { return <Link href={`/student/listings/${home.id}`} className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl dark:border-slate-700 dark:bg-slate-900"><img src={home.images?.[0]?.image || 'https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=900&q=80'} alt={home.title} className="h-44 w-full object-cover transition duration-500 group-hover:scale-105"/><div className="p-5"><div className="flex items-start justify-between"><div><h3 className="font-semibold">{home.title}</h3><p className="mt-1 text-sm text-slate-500">{home.location} · {home.distance_km ?? '?'} km from KDU</p></div><span className="rounded-full bg-emerald-100 px-2 py-1 text-[10px] font-bold text-emerald-700">Verified</span></div><div className="mt-5 flex items-center justify-between border-t border-slate-100 pt-4 dark:border-slate-800"><span className="text-sm text-slate-500">{home.beds} bedrooms · WiFi</span><strong>LKR {home.rent_price}<small className="block text-right text-[10px] font-normal text-slate-400">/ month</small></strong></div></div></Link> }
 export function Container({ children }: { children: React.ReactNode }) { return <main className="mx-auto max-w-7xl px-5 py-10 lg:px-8 lg:py-14">{children}</main> }
 export function Tabs({ items, active, onChange }: { items: string[]; active: string; onChange: (v:string)=>void }) { return <div className="flex gap-1 rounded-xl bg-slate-100 p-1 dark:bg-slate-800">{items.map(item => <button key={item} onClick={() => onChange(item)} className={`rounded-lg px-4 py-2 text-sm font-semibold ${active===item?'bg-white text-blue-600 shadow-sm dark:bg-slate-700':'text-slate-500'}`}>{item}</button>)}</div> }
 

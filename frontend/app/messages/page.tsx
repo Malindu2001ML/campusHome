@@ -59,7 +59,9 @@ export default function Messages() {
     const fetchConversations = async () => {
       try {
         const res = await messagingAPI.getConversations()
-        const data: Conversation[] = res.data
+        const raw = res.data
+        const data: Conversation[] = Array.isArray(raw) ? raw : raw?.results ?? []
+        setConversations(data)
         setConversations(data)
         if (data.length > 0) {
           setActive(data[0].id)

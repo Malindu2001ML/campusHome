@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { ArrowLeft, Check, ImagePlus, X } from 'lucide-react'
 import { CampusShell, Container, Field, GlassCard, PageIntro, buttonClass, secondaryButton } from '@/components/campus-shell'
 import { propertiesAPI } from '@/lib/api'
+import { useRequireAuth } from '@/lib/auth'
 
 interface FormState {
   title: string
@@ -33,6 +34,7 @@ const INITIAL: FormState = {
 }
 
 export default function AddProperty() {
+  useRequireAuth('landlord')
   const router = useRouter()
   const fileInputRef = useRef<HTMLInputElement>(null)
 
